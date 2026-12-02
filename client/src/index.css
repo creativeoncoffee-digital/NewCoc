@@ -4,9 +4,13 @@
   --font-sans: "Poppins", sans-serif;
   --font-serif: "Poppins", sans-serif;
   --font-display: "Poppins", sans-serif;
-  --color-brand: #1868db;
-  --color-brand-dark: #0b2559;
-  --color-brand-soft: #eef5ff;
+
+  /* Coffee & Espresso Palette */
+  --color-brand: #493f3b;
+  --color-brand-dark: #251e1b;
+  --color-brand-mocha: #86736a;
+  --color-brand-cream: #f7f2ec;
+  --color-brand-soft: #f3ede6;
 }
 
 @layer base {
@@ -14,13 +18,12 @@
   body {
     scroll-behavior: smooth;
     font-family: "Poppins", sans-serif;
-    background-color: #ffffff;
-    color: #0f172a;
+    background-color: #fdfbf9;
+    color: #251e1b;
     -webkit-font-smoothing: antialiased;
   }
 }
 
-/* Smooth GPU-accelerated marquees */
 @keyframes marquee-left {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
@@ -48,7 +51,6 @@
   animation-play-state: paused;
 }
 
-/* Soft edge fade for marquees */
 .mask-fade-x {
   mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);

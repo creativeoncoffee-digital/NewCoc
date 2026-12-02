@@ -11,43 +11,41 @@ const ServiceFAQ = ({
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section className="py-20 md:py-28 bg-white">
+    <section className="py-20 md:py-28 bg-[#fdfbf9]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          {/* Sticky Left Column */}
           <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
             <div>
-              <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase text-[#1868db] mb-3">
-                <span className="w-2 h-2 rounded-full bg-[#1868db]" />
+              <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase text-[#86736a] mb-3">
+                <span className="w-2 h-2 rounded-full bg-[#493f3b]" />
                 Clarity First
               </span>
-              <h2 className="font-serif text-3xl md:text-5xl text-slate-900 leading-[1.08]">
+              <h2 className="font-serif text-3xl md:text-5xl text-[#251e1b] leading-[1.08]">
                 {title.split(" ").slice(0, -1).join(" ")}{" "}
-                <span className="italic text-[#1868db]">
+                <span className="italic text-[#86736a]">
                   {title.split(" ").slice(-1)}
                 </span>
               </h2>
-              <p className="text-slate-500 text-sm sm:text-base leading-relaxed mt-4">
+              <p className="text-[#5a4e48] text-sm sm:text-base leading-relaxed mt-4">
                 {subtitle}
               </p>
             </div>
 
-            {/* Mini Direct Help Card */}
-            <div className="rounded-3xl bg-[#f4f8ff] border border-blue-100 p-6">
-              <div className="w-10 h-10 rounded-xl bg-white border border-blue-100 text-[#1868db] flex items-center justify-center mb-4 shadow-xs">
+            <div className="rounded-3xl bg-[#f7f2ec] border border-[#e5d9cc] p-6 shadow-[0_14px_34px_rgba(73,63,59,0.06)]">
+              <div className="w-10 h-10 rounded-xl bg-white border border-[#e5d9cc] text-[#493f3b] flex items-center justify-center mb-4 shadow-2xs">
                 <MessageSquare className="w-5 h-5" />
               </div>
-              <h3 className="font-semibold text-slate-900 text-base mb-1.5">
+              <h3 className="font-semibold text-[#251e1b] text-base mb-1.5">
                 Have a specific requirement?
               </h3>
-              <p className="text-xs sm:text-sm text-slate-500 leading-relaxed mb-4">
+              <p className="text-xs sm:text-sm text-[#5a4e48] leading-relaxed mb-4">
                 Share your goals and our team will map out a clear roadmap
                 within 24 hours.
               </p>
               <button
                 type="button"
                 onClick={onAskClick}
-                className="group cursor-pointer inline-flex items-center gap-2 text-xs font-bold text-[#1868db] hover:text-[#0b2559] transition-colors"
+                className="group cursor-pointer inline-flex items-center gap-2 text-xs font-bold text-[#493f3b] hover:text-[#251e1b] transition-colors"
               >
                 <span>Talk to our team</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
@@ -55,7 +53,6 @@ const ServiceFAQ = ({
             </div>
           </div>
 
-          {/* Right Column Accordion */}
           <div className="lg:col-span-8 space-y-3.5">
             {faqs.map((faq, idx) => {
               const isOpen = openIndex === idx;
@@ -64,8 +61,8 @@ const ServiceFAQ = ({
                   key={faq.question}
                   className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
                     isOpen
-                      ? "bg-[#f8fbff] border-[#1868db]/40 shadow-[0_14px_34px_rgba(24,104,219,0.08)]"
-                      : "bg-white border-slate-200/80 hover:border-blue-200"
+                      ? "bg-[#f7f2ec] border-[#86736a] shadow-[0_14px_34px_rgba(73,63,59,0.09)]"
+                      : "bg-white border-[#e7dcd0] shadow-[0_6px_18px_rgba(73,63,59,0.04)] hover:border-[#86736a]/60"
                   }`}
                 >
                   <button
@@ -76,14 +73,14 @@ const ServiceFAQ = ({
                     <div className="flex items-start sm:items-center gap-4">
                       <span
                         className={`text-xs font-bold tracking-wider pt-0.5 sm:pt-0 ${
-                          isOpen ? "text-[#1868db]" : "text-slate-400"
+                          isOpen ? "text-[#493f3b]" : "text-[#86736a]"
                         }`}
                       >
                         0{idx + 1}
                       </span>
                       <span
                         className={`font-semibold text-base sm:text-[17px] leading-snug transition-colors ${
-                          isOpen ? "text-[#0b2559]" : "text-slate-800"
+                          isOpen ? "text-[#251e1b]" : "text-[#3b322e]"
                         }`}
                       >
                         {faq.question}
@@ -93,8 +90,8 @@ const ServiceFAQ = ({
                     <span
                       className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center transition-all duration-300 ${
                         isOpen
-                          ? "bg-[#1868db] text-white rotate-180"
-                          : "bg-[#eef5ff] text-[#1868db]"
+                          ? "bg-[#493f3b] text-white rotate-180"
+                          : "bg-[#f3ede6] text-[#493f3b]"
                       }`}
                     >
                       {isOpen ? (
@@ -114,7 +111,7 @@ const ServiceFAQ = ({
                         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
-                        <div className="px-6 pb-6 pl-14 text-slate-600 text-sm sm:text-[15px] leading-relaxed">
+                        <div className="px-6 pb-6 pl-14 text-[#5a4e48] text-sm sm:text-[15px] leading-relaxed">
                           {faq.answer}
                         </div>
                       </motion.div>

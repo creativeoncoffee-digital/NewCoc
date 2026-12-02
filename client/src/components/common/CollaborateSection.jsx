@@ -11,7 +11,7 @@ const CollaborateSection = ({ selectedTopic = "" }) => {
     phone: "",
     message: "",
   });
-  const [status, setStatus] = useState("idle"); // idle | loading | success | error
+  const [status, setStatus] = useState("idle");
 
   useEffect(() => {
     if (selectedTopic) {
@@ -50,11 +50,10 @@ const CollaborateSection = ({ selectedTopic = "" }) => {
   return (
     <section
       id="collaborate-form"
-      className="py-20 md:py-28 bg-[#f6f9ff] border-t border-blue-100/80"
+      className="py-20 md:py-28 bg-[#f6f1eb] border-t border-[#e5d9cc]"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Editorial Pitch */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -62,35 +61,35 @@ const CollaborateSection = ({ selectedTopic = "" }) => {
             transition={{ duration: 0.6 }}
             className="lg:col-span-5 space-y-6"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-100 text-[#1868db] text-xs font-bold uppercase tracking-wider shadow-xs">
-              <Sparkles className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fdfbf9] border border-[#e5d9cc] text-[#493f3b] text-xs font-bold uppercase tracking-wider shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#86736a]" />
               Start a Conversation
             </span>
 
-            <h2 className="font-serif text-3xl md:text-5xl text-slate-900 leading-[1.06]">
+            <h2 className="font-serif text-3xl md:text-5xl text-[#251e1b] leading-[1.08]">
               Let&apos;s{" "}
-              <span className="relative inline-block italic text-[#1868db] px-1.5">
+              <span className="relative inline-block italic text-[#493f3b] px-1.5">
                 <span className="relative z-10">collaborate</span>
-                <span className="absolute bottom-1.5 left-0 right-0 h-3 bg-blue-100 -z-0 rounded-sm" />
+                <span className="absolute bottom-1 left-0 right-0 h-3 bg-[#e8dcd0] -z-0 rounded-sm" />
               </span>
               <br />
               and scale together.
             </h2>
 
-            <p className="text-slate-500 text-base leading-relaxed max-w-md">
+            <p className="text-[#5a4e48] text-base leading-relaxed max-w-md">
               Tell us what you are building or trying to grow. No pushy sales
               scripts—just an honest strategy call and a practical plan.
             </p>
 
             <div className="pt-2 space-y-3">
-              <div className="flex items-center gap-3 text-sm text-slate-600">
-                <span className="w-8 h-8 rounded-lg bg-white border border-blue-100 text-[#1868db] flex items-center justify-center">
+              <div className="flex items-center gap-3 text-sm text-[#3b322e]">
+                <span className="w-8 h-8 rounded-lg bg-[#fdfbf9] border border-[#e5d9cc] text-[#493f3b] flex items-center justify-center shadow-2xs">
                   <Clock className="w-4 h-4" />
                 </span>
                 <span>Guaranteed response within 24 business hours</span>
               </div>
-              <div className="flex items-center gap-3 text-sm text-slate-600">
-                <span className="w-8 h-8 rounded-lg bg-white border border-blue-100 text-[#1868db] flex items-center justify-center">
+              <div className="flex items-center gap-3 text-sm text-[#3b322e]">
+                <span className="w-8 h-8 rounded-lg bg-[#fdfbf9] border border-[#e5d9cc] text-[#493f3b] flex items-center justify-center shadow-2xs">
                   <ShieldCheck className="w-4 h-4" />
                 </span>
                 <span>Tailored scope &amp; transparent pricing breakdown</span>
@@ -98,16 +97,15 @@ const CollaborateSection = ({ selectedTopic = "" }) => {
             </div>
           </motion.div>
 
-          {/* Right Form Card */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-7 bg-white rounded-[2rem] border border-blue-100 p-7 sm:p-10 shadow-[0_24px_60px_rgba(24,104,219,0.08)]"
+            className="lg:col-span-7 bg-[#fdfbf9] rounded-[2rem] border border-[#e5d9cc] p-7 sm:p-10 shadow-[0_24px_60px_rgba(73,63,59,0.1)]"
           >
             {selectedTopic && (
-              <div className="mb-6 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#eef5ff] text-[#1868db] text-xs font-semibold">
+              <div className="mb-6 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f3ede6] border border-[#e5d9cc] text-[#493f3b] text-xs font-semibold">
                 <span>Selected focus:</span>
                 <span className="font-bold">{selectedTopic}</span>
               </div>
@@ -116,7 +114,7 @@ const CollaborateSection = ({ selectedTopic = "" }) => {
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#5a4e48] mb-2">
                     Your Name *
                   </label>
                   <input
@@ -126,12 +124,12 @@ const CollaborateSection = ({ selectedTopic = "" }) => {
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="Enter full name"
-                    className="w-full px-4 py-3 rounded-xl bg-[#f8fbff] border border-blue-100 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#1868db] focus:ring-4 focus:ring-blue-500/10 focus:outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl bg-white border border-[#dfd2c5] text-sm text-[#251e1b] placeholder:text-[#9c8c84] focus:border-[#493f3b] focus:ring-4 focus:ring-[#493f3b]/10 focus:outline-none transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#5a4e48] mb-2">
                     Company Name *
                   </label>
                   <input
@@ -141,14 +139,14 @@ const CollaborateSection = ({ selectedTopic = "" }) => {
                     value={formData.organization}
                     onChange={handleChange}
                     placeholder="Enter company or brand"
-                    className="w-full px-4 py-3 rounded-xl bg-[#f8fbff] border border-blue-100 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#1868db] focus:ring-4 focus:ring-blue-500/10 focus:outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl bg-white border border-[#dfd2c5] text-sm text-[#251e1b] placeholder:text-[#9c8c84] focus:border-[#493f3b] focus:ring-4 focus:ring-[#493f3b]/10 focus:outline-none transition-all"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#5a4e48] mb-2">
                     Work Email *
                   </label>
                   <input
@@ -158,12 +156,12 @@ const CollaborateSection = ({ selectedTopic = "" }) => {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="you@company.com"
-                    className="w-full px-4 py-3 rounded-xl bg-[#f8fbff] border border-blue-100 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#1868db] focus:ring-4 focus:ring-blue-500/10 focus:outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl bg-white border border-[#dfd2c5] text-sm text-[#251e1b] placeholder:text-[#9c8c84] focus:border-[#493f3b] focus:ring-4 focus:ring-[#493f3b]/10 focus:outline-none transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#5a4e48] mb-2">
                     Phone Number *
                   </label>
                   <input
@@ -173,13 +171,13 @@ const CollaborateSection = ({ selectedTopic = "" }) => {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="+91 98XXX XXXXX"
-                    className="w-full px-4 py-3 rounded-xl bg-[#f8fbff] border border-blue-100 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#1868db] focus:ring-4 focus:ring-blue-500/10 focus:outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl bg-white border border-[#dfd2c5] text-sm text-[#251e1b] placeholder:text-[#9c8c84] focus:border-[#493f3b] focus:ring-4 focus:ring-[#493f3b]/10 focus:outline-none transition-all"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#5a4e48] mb-2">
                   Project Details *
                 </label>
                 <textarea
@@ -189,12 +187,12 @@ const CollaborateSection = ({ selectedTopic = "" }) => {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Tell us about your goals, timeline, or current website..."
-                  className="w-full px-4 py-3 rounded-xl bg-[#f8fbff] border border-blue-100 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#1868db] focus:ring-4 focus:ring-blue-500/10 focus:outline-none transition-all resize-none"
+                  className="w-full px-4 py-3 rounded-xl bg-white border border-[#dfd2c5] text-sm text-[#251e1b] placeholder:text-[#9c8c84] focus:border-[#493f3b] focus:ring-4 focus:ring-[#493f3b]/10 focus:outline-none transition-all resize-none"
                 />
               </div>
 
               {status === "success" && (
-                <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium">
+                <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>
                     Request received! Our team will reach out within 24 hours.
@@ -203,25 +201,25 @@ const CollaborateSection = ({ selectedTopic = "" }) => {
               )}
 
               {status === "error" && (
-                <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">
+                <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm">
                   Something went wrong sending your request. Please try again.
                 </div>
               )}
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#86736a]">
                   We respect your privacy. Zero spam, ever.
                 </p>
 
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="group cursor-pointer inline-flex items-center justify-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-[#0b2559] text-white text-sm font-semibold shadow-lg shadow-blue-900/15 hover:bg-[#1868db] transition-all duration-300 disabled:opacity-60"
+                  className="group cursor-pointer inline-flex items-center justify-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-[#493f3b] text-white text-sm font-semibold shadow-[0_12px_24px_rgba(73,63,59,0.22)] hover:bg-[#251e1b] transition-all duration-300 disabled:opacity-60"
                 >
                   <span>
                     {status === "loading" ? "Sending..." : "Submit Request"}
                   </span>
-                  <span className="w-8 h-8 rounded-full bg-white text-[#1868db] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
+                  <span className="w-8 h-8 rounded-full bg-[#fdfbf9] text-[#493f3b] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
                     <ArrowRight className="w-4 h-4" />
                   </span>
                 </button>
