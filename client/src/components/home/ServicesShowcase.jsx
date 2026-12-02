@@ -54,7 +54,7 @@ const ServicesShowcase = () => {
                         {service.number}.
                       </span>
                       <div>
-                        <h3 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-tight">
+                        <h3 className="font-serif text-2xl  md:text-4xl leading-tight">
                           {service.title}
                         </h3>
                         {isOpen && (

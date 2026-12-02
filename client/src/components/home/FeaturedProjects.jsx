@@ -22,9 +22,8 @@ const FeaturedProjects = () => {
             <span className="text-xs font-bold tracking-[0.22em] uppercase text-[#1868db] block mb-3">
               Selected Work
             </span>
-            <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-slate-900 leading-[1.08]">
-              Real brands,{" "}
-              <span className="italic text-[#1868db]">measurable</span> impact.
+            <h2 className="font-serif text-3xl md:text-5xl  text-slate-900 leading-[1.08]">
+              Real brands, measurable impact.
             </h2>
           </motion.div>
 
@@ -76,7 +75,7 @@ const FeaturedProjects = () => {
                   </span>
                 </div>
 
-                <h3 className="font-serif text-3xl sm:text-4xl leading-snug mb-3">
+                <h3 className="font-serif text-2xl md:text-3xl leading-snug mb-3">
                   {heroProject.title}
                 </h3>
                 <p className="text-blue-100/80 text-sm sm:text-base leading-relaxed">

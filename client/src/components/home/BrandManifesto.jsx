@@ -48,7 +48,7 @@ const BrandManifesto = () => {
             />
           </motion.div>
 
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white tracking-tight max-w-2xl leading-tight">
+          <h2 className="font-serif text-3xl  md:text-5xl text-white font-semibold tracking-tight max-w-4xl leading-tight">
             Growth is the natural consequence of{" "}
             <span className="italic text-sky-200">thoughtful design</span> &amp;
             smart engineering.

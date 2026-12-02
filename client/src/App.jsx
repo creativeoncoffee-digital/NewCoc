@@ -30,7 +30,7 @@ function App() {
         {/* Remaining pages — swap as you build them */}
         <Route path="/projects" element={<NotFoundPage />} />
         <Route path="/projects/:slug" element={<NotFoundPage />} />
-        <Route path="/about" element={<AboutPage />} />
+        <Route path="/about" element={<NotFoundPage />} />
         <Route path="/contact" element={<NotFoundPage />} />
 
         <Route path="*" element={<NotFoundPage />} />

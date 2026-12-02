@@ -7,7 +7,7 @@ const GrowthEcosystem = () => {
     <section className="py-16 md:py-24 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* Top Row: Headline + 2x2 Metrics */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-16 md:mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-20 items-start mb-16 md:mb-20">
           {/* Left Copy */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -16,7 +16,7 @@ const GrowthEcosystem = () => {
             transition={{ duration: 0.6 }}
             className="lg:col-span-6"
           >
-            <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-slate-900 leading-[1.08] mb-5">
+            <h2 className="font-serif text-3xl md:text-5xl   text-slate-900 leading-[1.08] mb-5">
               Build your brand&apos;s
               <br />
               digital{" "}
@@ -42,7 +42,7 @@ const GrowthEcosystem = () => {
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
                 className="border-l-2 border-blue-100 pl-5 hover:border-[#1868db] transition-colors"
               >
-                <div className="font-serif text-4xl sm:text-5xl md:text-6xl text-[#0b2559] leading-none mb-2">
+                <div className="font-serif text-3xl md:text-5xl  text-[#0b2559] leading-none mb-2">
                   {stat.value}
                 </div>
                 <p className="text-xs sm:text-sm font-medium text-slate-500">

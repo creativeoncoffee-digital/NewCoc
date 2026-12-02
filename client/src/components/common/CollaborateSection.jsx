@@ -67,7 +67,7 @@ const CollaborateSection = ({ selectedTopic = "" }) => {
               Start a Conversation
             </span>
 
-            <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-slate-900 leading-[1.06]">
+            <h2 className="font-serif text-3xl md:text-5xl text-slate-900 leading-[1.06]">
               Let&apos;s{" "}
               <span className="relative inline-block italic text-[#1868db] px-1.5">
                 <span className="relative z-10">collaborate</span>

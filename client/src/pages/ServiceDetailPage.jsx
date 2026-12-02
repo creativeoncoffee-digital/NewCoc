@@ -96,7 +96,7 @@ const ServiceDetailPage = () => {
                 <span>{service.eyebrow}</span>
               </div>
 
-              <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.25rem] text-slate-900 leading-[1.04] mb-6">
+              <h1 className="font-serif text-4xl md:text-6xl  text-slate-900 leading-[1.04] tracking-tight mb-6">
                 {service.heroHeadline}
               </h1>
 

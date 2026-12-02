@@ -1,16 +1,45 @@
-import React from "react";
+import React, { useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { trustedBrands } from "../../data/homeData";
+import heroVideo from "../../assets/home/HeroVid.mp4";
 
 const HeroSection = () => {
   const navigate = useNavigate();
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = 0.6;
+    }
+  }, []);
+
+  const handleVideoLoad = () => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = 0.6;
+    }
+  };
 
   return (
     <section className="relative min-h-[92vh] flex flex-col justify-between overflow-hidden bg-white pt-28">
-      {/* Subtle Blue & White Flowing Ambient Backdrop */}
+      {/* Background Video (0.5x Speed) + Aesthetic Soft Veil */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <video
+          ref={videoRef}
+          src={heroVideo}
+          autoPlay
+          loop
+          muted
+          playsInline
+          onLoadedMetadata={handleVideoLoad}
+          className="w-full h-full object-cover object-center scale-[1.02]"
+        />
+
+        {/* Soft Translucent Light Overlay for Smooth Blending & Text Contrast */}
+        <div className="absolute inset-0 bg-gradient-to-b from-white/55 via-white/70 to-white/90" />
+
+        {/* Subtle Blue & White Flowing Ambient Backdrop */}
         <motion.div
           animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
           transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
@@ -23,7 +52,7 @@ const HeroSection = () => {
         />
         {/* Crisp Architectural Grid Overlay */}
         <div
-          className="absolute inset-0 opacity-[0.35]"
+          className="absolute inset-0 opacity-[0.25]"
           style={{
             backgroundImage:
               "radial-gradient(rgba(24, 104, 219, 0.14) 1px, transparent 1px)",
@@ -38,7 +67,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-[#eef5ff] border border-blue-200/70 text-[#1868db] text-xs font-semibold tracking-wide uppercase mb-7"
+          className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-[#eef5ff]/90 backdrop-blur-sm border border-blue-200/70 text-[#1868db] text-xs font-semibold tracking-wide uppercase mb-7"
         >
           <Sparkles className="w-3.5 h-3.5" />
           Full-Service Digital Growth Agency
@@ -52,7 +81,7 @@ const HeroSection = () => {
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-8"
           >
-            <h1 className="font-serif text-5xl sm:text-6xl lg:text-[5.25rem] leading-[1.03] tracking-tight text-slate-900">
+            <h1 className="font-serif text-4xl md:text-6xl text-slate-900 leading-[1.04] tracking-tight mb-6">
               Websites earn visits,
               <br />
               <span className="italic text-[#1868db]">systems</span> drive growth.
@@ -84,7 +113,7 @@ const HeroSection = () => {
 
               <button
                 onClick={() => navigate("/projects")}
-                className="cursor-pointer px-5 py-3 rounded-full border border-slate-200 bg-white/80 text-slate-700 text-sm font-semibold hover:border-[#1868db]/50 hover:text-[#1868db] transition-all"
+                className="cursor-pointer px-5 py-3 rounded-full border border-slate-200 bg-white/80 backdrop-blur-sm text-slate-700 text-sm font-semibold hover:border-[#1868db]/50 hover:text-[#1868db] transition-all"
               >
                 View Work
               </button>
@@ -94,7 +123,7 @@ const HeroSection = () => {
       </div>
 
       {/* Bottom Trusted By Bar */}
-      <div className="relative z-10 border-t border-blue-100/80 bg-white/70 backdrop-blur-md py-6">
+      <div className="relative z-10 border-t border-blue-100/80 bg-white/65 backdrop-blur-md py-6">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center gap-5">
           <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-slate-400 whitespace-nowrap shrink-0">
             Trusted By:
@@ -105,7 +134,7 @@ const HeroSection = () => {
               {[...trustedBrands, ...trustedBrands].map((brand, idx) => (
                 <span
                   key={idx}
-                  className="text-sm md:text-base font-semibold tracking-tight text-slate-400 hover:text-[#1868db] transition-colors whitespace-nowrap select-none"
+                  className="text-sm md:text-base font-semibold tracking-tight text-slate-500 hover:text-[#1868db] transition-colors whitespace-nowrap select-none"
                 >
                   {brand}
                 </span>

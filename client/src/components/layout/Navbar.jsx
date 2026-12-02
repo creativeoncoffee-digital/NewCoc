@@ -74,10 +74,12 @@ const Navbar = () => {
   return (
     <header
       ref={navRef}
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled || servicesOpen
-          ? "bg-white/95 backdrop-blur-xl border-b border-blue-100/90 shadow-[0_8px_30px_rgba(24,104,219,0.06)] py-3"
-          : "bg-white/70 backdrop-blur-md py-4"
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+        servicesOpen
+          ? "bg-white/90 backdrop-blur-xl border-b border-blue-100/80 shadow-[0_8px_30px_rgba(24,104,219,0.06)] py-3"
+          : scrolled
+          ? "bg-white/70 backdrop-blur-xl border-b border-white/50 shadow-[0_8px_30px_rgba(24,104,219,0.08)] py-3"
+          : "bg-transparent py-5"
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
@@ -97,7 +99,7 @@ const Navbar = () => {
             className={`text-sm font-medium transition-colors ${
               location.pathname === "/"
                 ? "text-[#1868db]"
-                : "text-slate-600 hover:text-[#1868db]"
+                : "text-slate-700 hover:text-[#1868db]"
             }`}
           >
             Home
@@ -115,8 +117,8 @@ const Navbar = () => {
               aria-expanded={servicesOpen}
               className={`cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium transition-all ${
                 servicesOpen || isServiceActive
-                  ? "bg-[#eef5ff] text-[#1868db]"
-                  : "text-slate-600 hover:text-[#1868db] hover:bg-blue-50/60"
+                  ? "bg-[#eef5ff]/90 text-[#1868db]"
+                  : "text-slate-700 hover:text-[#1868db] hover:bg-white/50"
               }`}
             >
               <span>Services</span>
@@ -133,7 +135,7 @@ const Navbar = () => {
             className={`text-sm font-medium transition-colors ${
               location.pathname.startsWith("/projects")
                 ? "text-[#1868db]"
-                : "text-slate-600 hover:text-[#1868db]"
+                : "text-slate-700 hover:text-[#1868db]"
             }`}
           >
             Projects
@@ -144,7 +146,7 @@ const Navbar = () => {
             className={`text-sm font-medium transition-colors ${
               location.pathname === "/about"
                 ? "text-[#1868db]"
-                : "text-slate-600 hover:text-[#1868db]"
+                : "text-slate-700 hover:text-[#1868db]"
             }`}
           >
             About Us
@@ -155,7 +157,7 @@ const Navbar = () => {
             className={`text-sm font-medium transition-colors ${
               location.pathname === "/contact"
                 ? "text-[#1868db]"
-                : "text-slate-600 hover:text-[#1868db]"
+                : "text-slate-700 hover:text-[#1868db]"
             }`}
           >
             Contact
@@ -180,7 +182,7 @@ const Navbar = () => {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="md:hidden p-2 rounded-xl text-slate-700 hover:bg-blue-50 transition-colors"
+          className="md:hidden p-2 rounded-xl text-slate-700 hover:bg-white/60 transition-colors"
           aria-label="Toggle Menu"
         >
           {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -199,7 +201,7 @@ const Navbar = () => {
             onMouseLeave={closeMenuDelayed}
             className="hidden md:block absolute top-full inset-x-0 px-5 sm:px-8 pt-2"
           >
-            <div className="max-w-7xl mx-auto rounded-[2rem] bg-white border border-blue-100 shadow-[0_28px_70px_rgba(11,37,89,0.14)] p-6 lg:p-7">
+            <div className="max-w-7xl mx-auto rounded-[2rem] bg-white/95 backdrop-blur-xl border border-blue-100 shadow-[0_28px_70px_rgba(11,37,89,0.14)] p-6 lg:p-7">
               <div className="grid grid-cols-3 gap-4">
                 {servicesData.map((service) => {
                   const Icon = iconMap[service.iconName] || Layers;
@@ -271,7 +273,7 @@ const Navbar = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden mx-4 mt-3 p-5 rounded-3xl bg-white border border-blue-100 shadow-2xl flex flex-col gap-3 max-h-[82vh] overflow-y-auto"
+            className="md:hidden mx-4 mt-3 p-5 rounded-3xl bg-white/95 backdrop-blur-xl border border-blue-100 shadow-2xl flex flex-col gap-3 max-h-[82vh] overflow-y-auto"
           >
             <Link
               to="/"

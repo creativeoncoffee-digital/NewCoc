@@ -1,20 +1,22 @@
 @import "tailwindcss";
-@import "tailwindcss";
 
 @theme {
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Poppins", sans-serif;
+  --font-serif: "Poppins", sans-serif;
+  --font-display: "Poppins", sans-serif;
   --color-brand: #1868db;
   --color-brand-dark: #0b2559;
   --color-brand-soft: #eef5ff;
 }
 
 @layer base {
-  html {
+  html,
+  body {
     scroll-behavior: smooth;
-    font-family: var(--font-sans);
+    font-family: "Poppins", sans-serif;
     background-color: #ffffff;
     color: #0f172a;
+    -webkit-font-smoothing: antialiased;
   }
 }
 

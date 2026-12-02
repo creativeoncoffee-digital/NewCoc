@@ -21,7 +21,7 @@ const ServiceFAQ = ({
                 <span className="w-2 h-2 rounded-full bg-[#1868db]" />
                 Clarity First
               </span>
-              <h2 className="font-serif text-4xl sm:text-5xl text-slate-900 leading-[1.08]">
+              <h2 className="font-serif text-3xl md:text-5xl text-slate-900 leading-[1.08]">
                 {title.split(" ").slice(0, -1).join(" ")}{" "}
                 <span className="italic text-[#1868db]">
                   {title.split(" ").slice(-1)}
